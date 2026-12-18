@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>DEATH NOTE</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TAMPILAN 1: SAMPUL DEPAN (COVER) -->
+  <section id="cover-view" class="book-view active">
+    <div class="leather-texture">
+      <div class="book-spine"></div>
+      <div class="cover-content">
+        <h1 class="dn-title">DEATH<br>NOTE</h1>
+        <p class="tap-hint">Ketuk sampul untuk membuka buku</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAMPILAN 2: HALAMAN ATURAN (HOW TO USE IT) -->
+  <section id="rules-view" class="book-view">
+    <div class="black-page">
+      <div class="top-nav">
+        <button id="btn-close-book" class="nav-btn">← Tutup Sampul</button>
+        <span class="page-indicator">Aturan Resmi</span>
+        <button id="btn-to-pages" class="nav-btn">Halaman Tulis →</button>
+      </div>
+
+      <div class="rules-scroll">
+        <h2 class="rules-header">How to Use It</h2>
+        <div class="rules-divider"></div>
+        <ul class="rules-list">
+          <li><strong>I.</strong> The human whose name is written in this note shall die.</li>
+          <li><strong>II.</strong> This note will not take effect unless the writer has the person's face in their mind when writing his/her name. Therefore, people sharing the same name will not be affected.</li>
+          <li><strong>III.</strong> If the cause of death is written within the next 40 seconds of writing the person's name, it will happen.</li>
+          <li><strong>IV.</strong> If the cause of death is not specified, the person will simply die of a heart attack.</li>
+          <li><strong>V.</strong> After writing the cause of death, details of the death should be written in the next 6 minutes and 40 seconds.</li>
+          <li><strong>VI.</strong> This note shall become the property of the human world, once it touches the ground of (arrives in) the human world.</li>
+          <li><strong>VII.</strong> The owner of the note can recognize the image and voice of the original owner, i.e. a god of death.</li>
+          <li><strong>VIII.</strong> The human who uses this note can neither go to Heaven nor to Hell.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAMPILAN 3: HALAMAN KERTAS CATATAN (WRITING PAGES) -->
+  <section id="pages-view" class="book-view">
+    <div class="paper-page">
+      <div class="top-nav paper-nav">
+        <button id="btn-back-rules" class="nav-btn dark-btn">← Rules</button>
+        <span class="page-indicator dark-text">Halaman <span id="page-num">1</span></span>
+        <button id="btn-clear-all" class="nav-btn danger-btn">Bakar Halaman</button>
+      </div>
+
+      <!-- Form Input Nama & Penyebab -->
+      <div class="write-box">
+        <input type="text" id="target-name" placeholder="Tulis nama lengkap target..." autocomplete="off" />
+        <input type="text" id="death-cause" placeholder="Penyebab kematian (kosong = serangan jantung)..." autocomplete="off" />
+        <textarea id="death-details" rows="2" placeholder="Detail waktu & situasi (opsional)..."></textarea>
+        <button id="btn-write-entry" class="ink-btn">Goreskan Tinta</button>
+      </div>
+
+      <!-- Daftar Nama yang Sudah Ditulis -->
+      <div class="entries-container" id="entries-list">
+        <!-- Entri akan muncul otomatis di sini -->
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

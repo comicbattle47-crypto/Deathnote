@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: #050505;
+  color: #f0f0f0;
+  font-family: 'Courier New', Courier, monospace;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.book-view {
+  display: none;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  position: relative;
+  animation: fadeIn 0.4s ease;
+}
+
+.book-view.active {
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- SAMPUL BUKU (COVER) --- */
+.leather-texture {
+  flex: 1;
+  background: radial-gradient(circle at 60% 40%, #1c1c1c 0%, #090909 75%, #000000 100%);
+  border-left: 14px solid #040404;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  padding: 24px;
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  background: linear-gradient(90deg, #000 0%, #222 50%, #050505 100%);
+  border-right: 1px solid #2a2a2a;
+}
+
+.dn-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 3.6rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 5px;
+  line-height: 1.15;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.25), 3px 4px 0px #000;
+  user-select: none;
+}
+
+.tap-hint {
+  position: absolute;
+  bottom: 36px;
+  font-size: 0.85rem;
+  color: #777;
+  letter-spacing: 1px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* --- NAVIGASI ATAS --- */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid #2b2b2b;
+  background: #0b0b0b;
+}
+
+.paper-nav {
+  background: #dfd8c8;
+  border-bottom: 1px solid #b8af9c;
+}
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid #555;
+  color: #e0e0e0;
+  padding: 6px 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dark-btn {
+  border-color: #5c5446;
+  color: #2b261e;
+}
+
+.danger-btn {
+  border-color: #8b0000;
+  color: #8b0000;
+  font-weight: bold;
+}
+
+.page-indicator {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.dark-text {
+  color: #3a3328;
+  font-weight: bold;
+}
+
+/* --- HALAMAN RULES (HITAM) --- */
+.black-page {
+  flex: 1;
+  background-color: #080808;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.rules-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 22px 40px;
+}
+
+.rules-header {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.75rem;
+  text-align: center;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.rules-divider {
+  width: 60%;
+  height: 1px;
+  background: #555;
+  margin: 0 auto 22px;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rules-list li {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #dcdcdc;
+  text-align: justify;
+}
+
+.rules-list li strong {
+  color: #ffffff;
+  margin-right: 4px;
+}
+
+/* --- HALAMAN KERTAS BERGARIS --- */
+.paper-page {
+  flex: 1;
+  background-color: #ece6d8;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 29px,
+    #c5bead 30px
+  );
+  color: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 10px solid #222;
+}
+
+.write-box {
+  background: rgba(236, 230, 216, 0.95);
+  padding: 14px 16px;
+  border-bottom: 2px solid #9e9684;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.write-box input,
+.write-box textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid #a89f8d;
+  border-radius: 3px;
+  padding: 8px 10px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  color: #111;
+  outline: none;
+}
+
+.write-box input:focus,
+.write-box textarea:focus {
+  border-color: #111;
+  background: #fffdf9;
+}
+
+.ink-btn {
+  background: #141414;
+  color: #f5f5f5;
+  border: none;
+  padding: 10px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.ink-btn:active {
+  background: #333;
+}
+
+/* --- DAFTAR NAMA TERTULIS --- */
+.entries-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 18px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.entry-card {
+  border-bottom: 1px dashed #99907e;
+  padding-bottom: 10px;
+}
+
+.entry-name {
+  font-family: 'Brush Script MT', 'Segoe Script', Georgia, cursive;
+  font-size: 1.85rem;
+  font-weight: bold;
+  color: #0d0d0d;
+  line-height: 1.15;
+}
+
+.entry-cause {
+  font-size: 0.85rem;
+  color: #2c2c2c;
+  margin-top: 2px;
+}
+
+.entry-details {
+  font-size: 0.8rem;
+  color: #4a453c;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.entry-status {
+  font-size: 0.75rem;
+  margin-top: 5px;
+  font-weight: bold;
+  color: #8b0000;
+}
+
+.entry-status.sealed {
+  color: #333;
+}
